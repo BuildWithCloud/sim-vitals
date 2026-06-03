@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SimOx · Home</title>
+	<style>
+		:root {
+			--bg:      #0d0d0d;
+			--surface: #161616;
+			--surface2:#1c1c1c;
+			--border:  #303030;
+			--text:    #f2f2f2;
+			--muted:   #8a8a8a;
+			--muted2:  #c2c2c2;
+			--cyan:    #56e3ff;
+			--green:   #69f58d;
+			--label:   #d3d3d3;
+		}
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html, body {
+			min-height: 100vh;
+			background: var(--bg);
+			color: var(--text);
+			font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Consolas', monospace;
+		}
+		body {
+			max-width: 760px;
+			margin: 0 auto;
+			padding: 28px 24px 60px;
+		}
+		.page-header {
+			display: flex; align-items: center; justify-content: space-between;
+			margin-bottom: 24px;
+			padding-bottom: 14px;
+			border-bottom: 1px solid var(--border);
+		}
+		.page-title { font-size: 13px; letter-spacing: 0.3em; color: var(--muted2); }
+		.conn-badge {
+			font-size: 10px; letter-spacing: 0.2em;
+			padding: 4px 10px; border-radius: 20px;
+			background: var(--border); color: var(--muted);
+		}
+		.hero {
+			padding: 6px 0 18px;
+			margin-bottom: 12px;
+		}
+		.section-title {
+			font-size: 9px; letter-spacing: 0.3em;
+			color: var(--muted2);
+			margin-bottom: 12px;
+			margin-top: 24px;
+		}
+		.hero h1 {
+			font-size: clamp(30px, 5vw, 44px);
+			line-height: 0.98;
+			letter-spacing: -0.05em;
+			color: var(--label);
+			margin-bottom: 12px;
+		}
+		.hero p {
+			max-width: 58ch;
+			font-size: 14px;
+			line-height: 1.6;
+			color: var(--muted2);
+		}
+		.buttons {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+		}
+		.contrl-btn {
+			position: relative;
+			display: block;
+			padding: 16px 14px;
+			border-radius: 6px;
+			border: 1px solid;
+			background: linear-gradient(180deg, var(--surface2), var(--surface));
+			cursor: pointer;
+			text-align: left;
+			transition: all 0.15s;
+			font-family: inherit;
+			min-height: 112px;
+			color: inherit;
+			text-decoration: none;
+			box-shadow: 0 0 0 1px rgba(255,255,255,0.02) inset;
+		}
+		.contrl-btn:hover  { transform: translateY(-1px); filter: brightness(1.08); }
+		.contrl-btn:active { transform: translateY(0); }
+		.contrl-btn.active { filter: brightness(1.18); box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 18px rgba(255,255,255,0.03); }
+		.contrl-btn.active::after {
+			content: '▶';
+			position: absolute; top: 8px; right: 10px;
+			font-size: 8px; opacity: 0.7;
+		}
+		.display-btn,
+		.controller-btn {
+			border-color: rgba(86,227,255,0.7);
+			color: #dff9ff;
+			background: linear-gradient(180deg, rgba(86,227,255,0.18), rgba(86,227,255,0.08));
+		}
+		.s-name  { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px; }
+		.s-vals  { font-size: 10px; color: var(--muted2); opacity: 1; line-height: 1.5; }
+		.choice-meta {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 20px;
+			padding-top: 12px;
+			border-top: 1px solid rgba(255,255,255,0.08);
+			font-size: 9px;
+			letter-spacing: 0.2em;
+			color: var(--muted);
+		}
+		.footer {
+			margin-top: 40px;
+			padding-top: 14px;
+			border-top: 1px solid var(--border);
+			font-size: 9px;
+			letter-spacing: 0.2em;
+			color: #222;
+			text-align: center;
+		}
+		@media (max-width: 640px) {
+			body { padding: 22px 18px 48px; }
+			.buttons { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page-header">
+		<span class="page-title">SIMOX · MENU</span>
+		<span class="conn-badge">READY</span>
+	</div>
+
+	<section class="hero">
+		<h1>Select the display or the controller.</h1>
+	</section>
+
+	<div class="section-title">MODE SELECTION</div>
+	<div class="buttons">
+		<a class="contrl-btn display-btn" href="/display.html">
+			<div class="s-name">DISPLAY</div>
+			<div class="s-vals">Open the simulated patient monitor and view the live readouts.</div>
+			<div class="choice-meta">
+				<span>VIEW ONLY</span>
+				<span>OPEN</span>
+			</div>
+		</a>
+
+		<a class="contrl-btn controller-btn" href="/controller.html">
+			<div class="s-name">CONTROLLER</div>
+			<div class="s-vals">Open the assessor controls to change values, states, and transition speed.</div>
+			<div class="choice-meta">
+				<span>OPERATOR PANEL</span>
+				<span>OPEN</span>
+			</div>
+		</a>
+	</div>
+
+	<div class="footer">SIMOX · FOR SIMULATION USE ONLY</div>
+</body>
+</html>
