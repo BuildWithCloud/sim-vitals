@@ -77,7 +77,7 @@
     }
 
     /* ── Control buttons ── */
-    .buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
 
     .sensor-toggle {
       width: 100%;
@@ -226,6 +226,11 @@
       <div class="s-vals" id="finger-toggle-desc">Click to turn clip OFF and show dashes</div>
     </button>
 
+    <button class="contrl-btn sensor-toggle on-finger" id="resp-toggle-btn" type="button">
+      <div class="s-name" id="resp-toggle-title">Show Resp Rate: ON</div>
+      <div class="s-vals" id="resp-toggle-desc">Click to turn resp rate OFF and show dashes</div>
+    </button>
+
     <button class="contrl-btn sensor-toggle on-finger" id="cuff-toggle-btn" type="button">
       <div class="s-name" id="cuff-toggle-title">Blood Pressure Cuff: ON</div>
       <div class="s-vals" id="cuff-toggle-desc">Click to turn cuff OFF and show dashes</div>
@@ -302,8 +307,8 @@ const badge  = document.getElementById('conn-badge');
 socket.on('connect',    () => { badge.textContent = 'CONNECTED'; badge.className = 'conn-badge ok'; });
 socket.on('disconnect', () => { badge.textContent = 'DISCONNECTED'; badge.className = 'conn-badge err'; });
 
-let currentState = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, showColours: true, transitionTime: 20 };
-let targetState = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, showColours: true, transitionTime: 20 };
+let currentState = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, respRateOn: true, showColours: true, transitionTime: 20 };
+let targetState = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, respRateOn: true, showColours: true, transitionTime: 20 };
 
 socket.on('state', (s) => {
   currentState = { ...currentState, ...s };
@@ -379,7 +384,14 @@ function syncUI() {
     else{
       liveHrEl.style.color = 'var(--label)';
     }
-    
+  }
+  else{
+    liveSpo2El.innerHTML = '<span style="color:var(--label)">---</span>';
+    liveSpo2El.style.color = 'var(--label)';
+    liveHrEl.innerHTML = '<span style="color:var(--label)">---</span>';
+    liveHrEl.style.color = 'var(--label)';
+  }
+  if (currentState.respRateOn) {
     // Resp
     if (currentState.showColours) {
       const RespColor = roundedResp >= 25 ? 'var(--red)'
@@ -394,13 +406,8 @@ function syncUI() {
     }
     liveRespEl.innerHTML = `${roundedResp}<span style="font-size:14px;opacity:0.5"> bpm</span>`;
   } else {
-    liveSpo2El.innerHTML = '<span style="color:var(--label)">---</span>';
-    liveSpo2El.style.color = 'var(--label)';
-    liveHrEl.innerHTML = '<span style="color:var(--label)">---</span>';
-    liveHrEl.style.color = 'var(--label)';
     liveRespEl.innerHTML = '<span style="color:var(--label)">---</span>';
     liveRespEl.style.color = 'var(--label)';
-
   }
 
   if (currentState.bpCuffOn) {
@@ -455,7 +462,18 @@ function syncUI() {
   cuffDesc.textContent = cuffIsOn
     ? 'Click to turn cuff OFF and show dashes'
     : 'Click to turn cuff ON and show BP values';
-  
+
+  const respBtn = document.getElementById('resp-toggle-btn');
+  const respTitle = document.getElementById('resp-toggle-title');
+  const respDesc = document.getElementById('resp-toggle-desc');
+  const respIsOn = currentState.respRateOn;
+  respBtn.classList.remove('on-finger', 'off-finger');
+  respBtn.classList.add(respIsOn ? 'on-finger' : 'off-finger');
+  respTitle.textContent = `Show Resp Rate: ${respIsOn ? 'ON' : 'OFF'}`;
+  respDesc.textContent = respIsOn
+    ? 'Click to turn resp rate OFF and show dashes'
+    : 'Click to turn resp rate ON and show values';
+
   const colourBtn = document.getElementById('colour-toggle-btn');
   const colourTitle = document.getElementById('colour-toggle-title');
   const colourDesc = document.getElementById('colour-toggle-desc');
@@ -472,12 +490,19 @@ function syncUI() {
 document.getElementById('buttons').addEventListener('click', (e) => {
   const fingerBtn = e.target.closest('#finger-toggle-btn');
   const cuffBtn = e.target.closest('#cuff-toggle-btn');
+  const respBtn = e.target.closest('#resp-toggle-btn');
   const colourBtn = e.target.closest('#colour-toggle-btn');
-  if (!fingerBtn && !cuffBtn && !colourBtn) return;
+  if (!fingerBtn && !cuffBtn && !respBtn && !colourBtn) return;
 
   if (cuffBtn) {
     const nextCuffOn = !currentState.bpCuffOn;
     send({ bpCuffOn: nextCuffOn, snap: true });
+    return;
+  }
+
+  if (respBtn) {
+    const nextRespOn = !currentState.respRateOn;
+    send({ respRateOn: nextRespOn, snap: true });
     return;
   }
 
