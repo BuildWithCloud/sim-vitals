@@ -183,7 +183,7 @@
 
 <script>
 // ── State ─────────────────────────────────────────────
-let current = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, showColours: true};
+let current = { spo2: 98, resp: 16, hr: 72, bpsys: 120, bpdia: 80, SpO2On: true, bpCuffOn: true, respRateOn: true, showColours: true};
 
 // ── Socket ────────────────────────────────────────────
 const socket = io();
@@ -212,7 +212,6 @@ function animate() {
   if (current.SpO2On) {
     
     spo2El.textContent = spo2Round;
-    respEl.textContent = respRound;
     hrEl.textContent = hrRound;
 
     // SpO₂ colour thresholds
@@ -241,7 +240,16 @@ function animate() {
     else{
       hrEl.style.color = 'var(--label)';
     }
+  }
+  else{
+    spo2El.textContent = '---';
+    spo2El.style.color = 'var(--label)';
+    hrEl.textContent = '---';
+    hrEl.style.color = 'var(--label)';
+  }
 
+  if (current.respRateOn) {
+    respEl.textContent = respRound;
     // Resp Rate colour thresholds
     if (current.showColours) {
     const RespColor = respRound >= 25 ? 'var(--red)'
@@ -254,15 +262,10 @@ function animate() {
     else{
       respEl.style.color = 'var(--label)';
     }
-    
   }
   else{
-    spo2El.textContent = '---';
-    spo2El.style.color = 'var(--label)';
     respEl.textContent = '---';
     respEl.style.color = 'var(--label)';
-    hrEl.textContent = '---';
-    hrEl.style.color = 'var(--label)';
   }
 
   if(current.bpCuffOn){

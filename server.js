@@ -19,6 +19,7 @@ let targetState = {
   bpdia: 80,
   SpO2On: true,
   bpCuffOn: true,
+  respRateOn: true,
   showColours: true,
   transitionTime: 20
 };
@@ -32,6 +33,7 @@ let liveState = {
   bpdia: 80,
   SpO2On: true,
   bpCuffOn: true,
+  respRateOn: true,
   showColours: true,
   transitionTime: 20
 };
@@ -74,6 +76,7 @@ function beginTransition({ immediate = false } = {}) {
 
   liveState.SpO2On = targetState.SpO2On;
   liveState.bpCuffOn = targetState.bpCuffOn;
+  liveState.respRateOn = targetState.respRateOn;
   liveState.showColours = targetState.showColours;
   liveState.transitionTime = targetState.transitionTime;
 
